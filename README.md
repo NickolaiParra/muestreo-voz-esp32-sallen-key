@@ -6,8 +6,6 @@ Proyecto final de Teoría de la Información. Universidad Nacional de Colombia. 
 
 **Integrantes:** Carlos Daniel Albarracín Cruz, David Nickolai Parra Ariza y Heric Francisco Vargas Cabiativa.
 
-![Montaje](hardware/montaje.png)
-
 ## Idea
 
 Una grabación de voz a 48 kHz se lleva a 8 kHz por dos caminos:
