@@ -1,3 +1,4 @@
+# Uso: python medir_respuesta.py <barrido_48k.wav> <captura.npy> <prefijo_salida>
 # Estima la respuesta H(f) de la cadena de reproducción (PC -> jack -> acople -> nodo A -> ADC)
 import numpy as np, sys
 from scipy.io import wavfile

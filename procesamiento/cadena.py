@@ -13,7 +13,7 @@ natural -> polar ±A (A = 1, Eb = 1) -> AWGN -> umbral 0 -> decodificación -> r
 48 kHz por retención de orden cero (ZOH) y por interpolación lineal.
 
 Uso:  python procesamiento/cadena.py   (lee y escribe con rutas relativas a la raíz del repositorio)
-Salidas en codigo/resultados/.
+Salidas: tablas en resultados/, figuras en resultados/figuras/ y audios en audios/reconstruidas/.
 """
 from pathlib import Path
 import numpy as np
@@ -43,7 +43,7 @@ SEMILLA = 2026
 
 # Colores fijos por señal (paleta categórica en orden fijo) y estilo de figuras
 # Las dos variantes ecualizadas van al final para que las cuatro señales originales conserven
-# su índice en la semilla del generador y den exactamente los mismos resultados que antes.
+# su índice en la semilla del generador y sus resultados no dependan del ecualizador.
 ORIGINALES = ['SW con filtro', 'SW sin filtro', 'HW con filtro', 'HW sin filtro']
 NOMBRES = ORIGINALES + ['HW con filtro EQ', 'HW sin filtro EQ']
 COLOR = dict(zip(NOMBRES, ['#257de0', '#f47230', '#00b894', '#f2a600', '#00b894', '#f2a600']))

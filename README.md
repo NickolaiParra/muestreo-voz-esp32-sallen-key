@@ -60,7 +60,7 @@ Requisitos en el PC: Python 3 con `numpy`, `scipy`, `matplotlib`, `pyserial` y `
 
 1. **Firmware.** Abrir `firmware/muestreo_s3/muestreo_s3.ino` en Arduino IDE con el núcleo ESP32 3.x y la placa ESP32S3 Dev Module con *USB CDC On Boot* activado. El PC envía `g` para empezar a recibir muestras y `x` para detenerse.
 2. **Tonos.** `python captura/generar_tonos.py` crea los tonos de 48 kHz. Con el tono sonando se captura con `python captura/capturar.py COM4 6 con_filtro_1000Hz` (puerto, segundos y nombre).
-3. **Voz.** `python captura/capturar_voz.py audios/voz_48k.wav voz_con_filtro` empieza a capturar, reproduce la voz por la salida elegida y verifica que la frase quedó completa. El puerto (`COM4`) y la salida de audio están fijos al inicio del script.
+3. **Voz.** `python captura/capturar_voz.py audios/voz_48k.wav voz_con_filtro` empieza a capturar, reproduce la voz por la salida elegida y verifica que la frase quedó completa. El puerto y la salida de audio se cambian en `PUERTO` y `SALIDA_AUDIO` al inicio del script.
 4. **Respuesta de la reproducción.** `python captura/medir_respuesta.py audios/barrido/barrido_48k.wav audios/barrido/barrido_sin_filtro.npy salida` estima H(f) de la cadena PC → jack → nodo A → ADC.
 5. **Cadena completa.** `python procesamiento/cadena.py` lee la voz y las capturas de `audios/` y escribe las tablas y figuras en `resultados/` y los audios en `audios/reconstruidas/`. Usa la semilla fija 2026 y tarda menos de un minuto.
 

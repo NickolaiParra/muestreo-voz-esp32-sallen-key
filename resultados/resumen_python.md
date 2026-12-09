@@ -1,4 +1,4 @@
-# Cadena de comunicación digital en Python: resultados
+# Cadena de comunicación digital: resultados
 
 El script es `procesamiento/cadena.py` y se corre con `python procesamiento/cadena.py` desde la raíz del repositorio. Usa la semilla fija 2026, así que los resultados se pueden reproducir.
 
@@ -7,7 +7,7 @@ El script es `procesamiento/cadena.py` y se corre con `python procesamiento/cade
 - **SW sin filtro:** diezmado directo, `x[::6]`.
 - **HW con filtro:** captura del ESP32-S3 a la salida del Sallen-Key.
 - **HW sin filtro:** captura del ESP32-S3 en el nodo A.
-- **HW con filtro EQ y HW sin filtro EQ:** las mismas dos capturas con el ecualizador de la reproducción, aplicado antes de alinear retardo y ganancia. Las cuatro señales originales no cambiaron y dan los mismos números que antes.
+- **HW con filtro EQ y HW sin filtro EQ:** las mismas dos capturas con el ecualizador de la reproducción, aplicado antes de alinear retardo y ganancia.
 
 **Parámetros de la cadena**
 - Referencia: `voz_48k.wav` de 5.06 s, sin componente continua y con el pico normalizado a 1. A 8 kHz da 40 456 muestras.
@@ -18,7 +18,7 @@ El script es `procesamiento/cadena.py` y se corre con `python procesamiento/cade
 
 ## SNR de cuantización sin ruido de canal
 
-La teoría es la ecuación (1) de la propuesta, SNRq = 3·2^(2n)·⟨m²⟩/mp², con mp = 1.
+La teoría es SNRq = 3·2^(2n)·⟨m²⟩/mp² con mp = 1 (ecuación (1) del artículo).
 
 | Señal | ⟨m²⟩ | 4 bits teórica | 4 bits medida | 8 bits teórica | 8 bits medida | Mejora medida de 4 a 8 bits |
 |---|---|---|---|---|---|---|
@@ -60,16 +60,16 @@ Con 4 bits a 10 dB se alcanzó el tope de 100 realizaciones, que son 16.2 millon
 | HW con filtro EQ | 5.36 dB | 5.85 dB | 6.85 dB | 7.11 dB |
 | HW sin filtro EQ | 4.72 dB | 5.35 dB | 6.02 dB | 6.48 dB |
 
-Las curvas completas están en `snr.png` y `mse.png`, y todos los valores en `metricas.csv`.
+Las curvas completas están en `figuras/snr.png` y `figuras/mse.png`, y todos los valores en `metricas.csv`.
 
 ## Interpretación
 
 - **BER:** sigue la curva teórica Q(√(2Eb/N0)) en las 16 combinaciones de señal, n y reconstrucción, dentro de la dispersión estadística. Confirma que la probabilidad de error depende solo de Eb/N0 y no del contenido de los bits ni de cómo se digitalizó la voz.
 - **SNRq:** pasar de 4 a 8 bits mejora la SNRq medida entre 24.8 y 25.5 dB, cerca de los 24 dB teóricos. Con 8 bits la ecuación (1) acierta dentro de 0.3 dB. Con 4 bits la medida queda entre 0.7 y 1.7 dB por debajo, porque la voz pasa mucho tiempo cerca de cero. Allí el error de un cuantizador midrise ya no es uniforme en ±Δ/2 y su potencia supera Δ²/12.
 - **Ruido de canal frente a cuantización:** por debajo de unos 4 dB, los errores de canal dominan la SNR reconstruida. Un error en el bit más significativo produce un salto de media escala. Desde unos 8 dB la SNR se aplana en el valor sin canal, que depende de la cuantización, del filtrado o aliasing y de la reconstrucción. La interpolación lineal supera a la ZOH en 1 a 2 dB en la rama de software.
-- **Rama de software, con filtro frente a sin filtro:** la SNR frente al original es parecida, entre 12 y 14 dB con 8 bits. El filtro quita el contenido por encima de 3 kHz y además introduce fase. Sin filtro ese contenido se pliega dentro de la banda, como alias. En `espectros.png` y en los espectrogramas se ve que sin filtro sube la energía entre 3 y 4 kHz en los tramos de s y ch, y que con filtro esa banda baja.
+- **Rama de software, con filtro frente a sin filtro:** la SNR frente al original es parecida, entre 12 y 14 dB con 8 bits. El filtro quita el contenido por encima de 3 kHz y además introduce fase. Sin filtro ese contenido se pliega dentro de la banda, como alias. En `figuras/espectros.png` y en los espectrogramas se ve que sin filtro sube la energía entre 3 y 4 kHz en los tramos de s y ch, y que con filtro esa banda baja.
 - **Rama de hardware:** la SNR frente al original queda en unos 2 dB. Las capturas sí contienen la voz: la estructura de armónicos y formantes se ve en los espectrogramas y la BER es idéntica. Lo que baja la SNR es que el método solo corrige ganancia y retardo. Ese ajuste no compensa la respuesta en frecuencia y en fase de la cadena de reproducción: la tarjeta de sonido, el condensador de acople de 1 µF y el divisor. Esto pesa mucho porque casi la mitad de la energía de esta grabación está por debajo de 300 Hz. Además, el ruido del ADC del ESP32 queda unos 10 dB por debajo de la voz entre 1 y 4 kHz.
-- **Diagnóstico de la rama de hardware:** si en lugar de solo ganancia y retardo se ajusta un filtro FIR lineal óptimo de 129 coeficientes, la SNR a 8 kHz pasa de 2.0 a 12.4 dB con filtro y de 1.8 a 10.4 dB sin filtro (`alineacion_hw.csv`). El error dominante es entonces lineal, es decir, ecualizable, y no del muestreo. Para comparar las ramas de igual a igual habría que ecualizar la reproducción o medir su respuesta con un barrido.
+- **Diagnóstico de la rama de hardware:** si en lugar de solo ganancia y retardo se ajusta un filtro FIR lineal óptimo de 129 coeficientes, la SNR a 8 kHz pasa de 2.0 a 12.4 dB con filtro y de 1.8 a 10.4 dB sin filtro (`alineacion_hw.csv`). El error dominante es entonces lineal, es decir, ecualizable, y no del muestreo. Por eso se midió la respuesta de la reproducción con un barrido y se diseñó el ecualizador de la sección siguiente.
 
 ## Ecualizador de la rama de hardware
 
@@ -81,11 +81,11 @@ El ecualizador se diseñó solo con el barrido de `audios/barrido`, sin usar la 
 4. G se usó solo entre 80 Hz y 3.9 kHz y donde la coherencia del barrido es al menos 0.9. Fuera de eso G = 0. La banda útil resultó de **86 Hz a 3.5 kHz**: por debajo de unos 85 Hz hay un hueco de coherencia cerca de 78 Hz, y por encima de 3.5 kHz la coherencia cae a casi cero.
 5. FIR de 1025 coeficientes por transformada inversa, centrado y con ventana de Hann. Su retardo lo absorbe la alineación.
 
-La figura es `ecualizador.png` y los coeficientes están en `ecualizador_fir.npy`. Con solo ganancia y retardo, la SNR a 8 kHz frente a la referencia pasó de 2.01 a 7.56 dB con filtro y de 1.81 a 6.59 dB sin filtro (`alineacion_hw.csv`). Con 8 bits, interpolación lineal y Eb/N0 = 10 dB la SNR frente al original de 48 kHz pasó de 1.97 a 7.11 dB con filtro y de 1.85 a 6.48 dB sin filtro. Queda por debajo de la rama de software, que llega a 14.2 y 14.5 dB, y por debajo del FIR óptimo ajustado sobre la voz, que llega a 12.4 y 10.4 dB a 8 kHz. Esa diferencia restante puede venir de que el barrido y la voz se capturaron en momentos distintos, del contenido fuera de 86 Hz a 3.5 kHz que el ecualizador anula y del ruido del ADC.
+La figura es `figuras/ecualizador.png` y los coeficientes están en `ecualizador_fir.npy`. Con solo ganancia y retardo, la SNR a 8 kHz frente a la referencia pasó de 2.01 a 7.56 dB con filtro y de 1.81 a 6.59 dB sin filtro (`alineacion_hw.csv`). Con 8 bits, interpolación lineal y Eb/N0 = 10 dB la SNR frente al original de 48 kHz pasó de 1.97 a 7.11 dB con filtro y de 1.85 a 6.48 dB sin filtro. Queda por debajo de la rama de software, que llega a 14.2 y 14.5 dB, y por debajo del FIR óptimo ajustado sobre la voz, que llega a 12.4 y 10.4 dB a 8 kHz. Esa diferencia restante puede venir de que el barrido y la voz se capturaron en momentos distintos, del contenido fuera de 86 Hz a 3.5 kHz que el ecualizador anula y del ruido del ADC.
 
 La BER de las variantes ecualizadas también sigue la curva teórica, porque solo depende de Eb/N0.
 
-## Decisiones tomadas
+## Decisiones de procesamiento
 
 - **Tasa de muestreo del ESP32:** el ESP32 midió 8012.8 Hz con su propio reloj. Antes de remuestrear a 8000 Hz exactos se buscó la tasa efectiva que maximiza la correlación con la referencia, y salió 8012.7 Hz con filtro y 8012.9 Hz sin filtro. Con esas tasas el retardo es el mismo en la primera y la segunda mitad de la señal, así que no queda deriva de reloj.
 - **Alineación del hardware:** las capturas se alinearon contra la referencia limitada en banda por `resample_poly`. Las dos salieron con signo -1, porque la cadena de reproducción invierte la polaridad, y se corrigieron.

@@ -1,14 +1,17 @@
-# uso: capvoz.py <voz.wav> <nombre_salida>
-# Empieza a capturar, espera los primeros bloques, deja 2 s de margen, reproduce la voz por Realtek y captura 2 s más.
+# Uso: python capturar_voz.py <voz.wav> <nombre_salida>
+# Empieza a capturar, espera los primeros bloques, deja 2 s de margen, reproduce la voz y captura 2 s más.
+# PUERTO y SALIDA_AUDIO se ajustan al equipo (aquí COM4 y los altavoces Realtek del PC usado).
 import sys, time, struct, threading
 import numpy as np, serial, sounddevice as sd
 from scipy.io import wavfile
 from scipy.signal import resample_poly, correlate
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-sd.default.device = (None, [d["name"] for d in sd.query_devices()].index("Altavoces (Realtek(R) Audio)"))
+PUERTO = 'COM4'
+SALIDA_AUDIO = "Altavoces (Realtek(R) Audio)"
+sd.default.device = (None, [d["name"] for d in sd.query_devices()].index(SALIDA_AUDIO))
 FS = 8000; wav, nombre = sys.argv[1], sys.argv[2]
 fsv, v = wavfile.read(wav); dur = len(v) / fsv
-ser = serial.Serial('COM4', 921600, timeout=0.2)
+ser = serial.Serial(PUERTO, 921600, timeout=0.2)
 time.sleep(0.3); ser.write(b'x'); time.sleep(0.2); ser.reset_input_buffer(); ser.write(b'g')
 datos = bytearray()
 while len(datos) < 2000: datos += ser.read(4096)          # ya llegan muestras
