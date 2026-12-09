@@ -1,0 +1,59 @@
+referencia: 242737 muestras a 48 kHz (5.06 s) -> 40456 muestras a 8 kHz
+barrido: tasa efectiva 8011.70 Hz, correlación 0.482; ecualizador entre 86 y 3504 Hz
+HW con filtro: tasa efectiva 8012.70 Hz (correlación 0.608), voz desde 2.741 s de la captura, signo -1, retardo 1.a mitad 0 / 2.a mitad 0 muestras
+HW sin filtro: tasa efectiva 8012.90 Hz (correlación 0.584), voz desde 2.767 s de la captura, signo -1, retardo 1.a mitad 0 / 2.a mitad 0 muestras
+SW con filtro, 4 bits: listo
+SW con filtro, 8 bits: listo
+SW sin filtro, 4 bits: listo
+SW sin filtro, 8 bits: listo
+HW con filtro, 4 bits: listo
+HW con filtro, 8 bits: listo
+HW sin filtro, 4 bits: listo
+HW sin filtro, 8 bits: listo
+HW con filtro EQ, 4 bits: listo
+HW con filtro EQ, 8 bits: listo
+HW sin filtro EQ, 4 bits: listo
+HW sin filtro EQ, 8 bits: listo
+
+SNR de cuantización (dB): teórica / medida
+  SW con filtro  4 bits:  11.75 /  10.04
+  SW con filtro  8 bits:  35.84 /  35.53
+  SW sin filtro  4 bits:  11.70 /  10.35
+  SW sin filtro  8 bits:  35.78 /  35.50
+  HW con filtro  4 bits:  11.85 /  10.74
+  HW con filtro  8 bits:  35.93 /  35.96
+  HW sin filtro  4 bits:  11.30 /  10.60
+  HW sin filtro  8 bits:  35.38 /  35.36
+  HW con filtro EQ 4 bits:  11.82 /  10.42
+  HW con filtro EQ 8 bits:  35.90 /  35.90
+  HW sin filtro EQ 4 bits:  11.12 /  10.28
+  HW sin filtro EQ 8 bits:  35.20 /  35.24
+
+BER (ZOH) a 0, 4, 8 y 10 dB
+  SW con filtro  4 bits: 7.957e-02  1.237e-02  2.101e-04  4.511e-06
+  SW con filtro  8 bits: 7.873e-02  1.261e-02  1.947e-04  3.768e-06
+  SW sin filtro  4 bits: 7.928e-02  1.219e-02  2.101e-04  2.966e-06
+  SW sin filtro  8 bits: 7.830e-02  1.238e-02  1.885e-04  4.161e-06
+  HW con filtro  4 bits: 7.831e-02  1.252e-02  2.122e-04  3.893e-06
+  HW con filtro  8 bits: 7.956e-02  1.213e-02  1.900e-04  3.961e-06
+  HW sin filtro  4 bits: 7.862e-02  1.282e-02  2.008e-04  4.387e-06
+  HW sin filtro  8 bits: 7.891e-02  1.249e-02  1.977e-04  4.352e-06
+  HW con filtro EQ 4 bits: 7.897e-02  1.242e-02  1.746e-04  2.657e-06
+  HW con filtro EQ 8 bits: 7.918e-02  1.253e-02  1.808e-04  4.120e-06
+  HW sin filtro EQ 4 bits: 7.939e-02  1.208e-02  2.348e-04  3.522e-06
+  HW sin filtro EQ 8 bits: 7.869e-02  1.228e-02  1.885e-04  3.511e-06
+  teórica           : 7.865e-02  1.250e-02  1.909e-04  3.872e-06
+
+SNR a 10 dB (ZOH / lineal)
+  SW con filtro  4 bits:   8.52 /   9.67
+  SW con filtro  8 bits:  13.07 /  14.21
+  SW sin filtro  4 bits:   8.22 /   9.70
+  SW sin filtro  8 bits:  12.19 /  14.46
+  HW con filtro  4 bits:   1.69 /   1.79
+  HW con filtro  8 bits:   1.92 /   1.97
+  HW sin filtro  4 bits:   1.52 /   1.67
+  HW sin filtro  8 bits:   1.74 /   1.85
+  HW con filtro EQ 4 bits:   5.36 /   5.85
+  HW con filtro EQ 8 bits:   6.85 /   7.11
+  HW sin filtro EQ 4 bits:   4.72 /   5.35
+  HW sin filtro EQ 8 bits:   6.02 /   6.48

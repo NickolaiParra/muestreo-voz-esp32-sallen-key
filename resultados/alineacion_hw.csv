@@ -1,0 +1,5 @@
+senal,fs_efectiva_Hz,correlacion,inicio_s,signo,deriva_muestras,SNR_8k_ganancia_retardo_dB,SNR_8k_FIR_optimo_dB
+HW con filtro,8012.7,0.6082,2.741,-1,0,2.01,12.4
+HW sin filtro,8012.9,0.5842,2.76675,-1,0,1.81,10.39
+HW con filtro EQ,8012.7,0.6082,2.80313,1,,7.56,
+HW sin filtro EQ,8012.9,0.5842,2.82888,1,,6.59,
